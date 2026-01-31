@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>votingApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss"></style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="font-[Poppins] bg-slate-50 flex justify-center items-center">
+    <div id="login-page" class="page active flex relative items-center justify-center p-4">
+        <div id="rectangle-atas" class="absolute top-0 left-1/2 -translate-x-1/2 bg-slate-900 h-[17.5rem] shadow-2xl w-full max-w-4xl border-l-5 border-r-5 border-b-5 rounded-b-[120px] border-orange-400">
+            <div class="flex justify-center items-center flex-col">
+                <img src="assets/logos.png" alt="logo-club.png" class="w-[18.175rem] h-[10.225rem] -mb-10">
+                <h1 class="text-[4rem] font-bold text-white text-center -m-3">PEMILIHAN KETUA</h1>
+                <h2 class="text-[1.75rem] font-medium text-white text-center">CLUB MA PLUS KETERAMPILAN 2026</h2>
+            </div>
+        </div>
+        <div id="rectangle-bawah" class="absolute bottom-0 left-1/2 -translate-x-1/2 bg-slate-900 h-[22rem] shadow-2xl w-full max-w-4xl border-l-5 border-r-5 border-t-5 rounded-t-[120px] border-indigo-200 p-15">
+            <div class="flex justify-center items-center flex-col">
+                <p class="text-orange-400 text-center text-[0.75rem] font-thin">*Pastikan menggunakan nama depan kamu sendiri, jangan <br> menggunakan nama teman atau nama lainnya!</p>
+                <div id="form-box" class="bg-white w-2xl h-[12rem] border-2 rounded-4xl border-orange-400 flex flex-col px-5 pt-5 m-2 items-center justify-center">
+                    <input type="text" id="login-user" placeholder="Ketik nama di sini..." class="bg-slate-300 p-5 max-w-[45rem] w-full h-[15rem] rounded-4xl mt-1 mx-5 text-center text-[1.25rem] font-bold">
+                    <button id="login-btn" class="bg-orange-400 p-5 rounded-4xl max-w-[15rem] w-full translate-y-8 text-white font-bold active:scale-90 transition-all duration-300 ease">MULAI MEMILIH!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="dashboard" class="page max-h-screen h-full overflow-hidden">
+        <div class="a flex flex-row">
+            <div id="sidebar" class="p-4.5 left-[2px] z-100">
+                <input type="checkbox" id="check" class="absolute z-100 appearance-none size-18 checked:translate-x-[150px]">
+                <div id="toggle" class="absolute z-99 cursor-pointer rounded-2 translate-x-37">
+                    <span id="top-line" class="common"></span>
+                    <span id="middle-line" class="common translate-y-5 left-[2px]"></span>
+                    <span id="bottom-line" class="common translate-y-10 left-[2px]"></span>
+                </div>
+                <div id="slide" class="absolute w-[300px] bg-slate-300 h-screen top-0 -translate-x-[70px] flex p-5 items-end">
+                    <ul class="translate-x-12 w-32 flex flex-col gap-3">
+                        <li id="hasil-btn" onclick="showPage('admin-page')" onclick="renderChart()" class="hidden bg-white font-semibold cursor-pointer active:scale-90 transition-all duration-300 ease p-3 rounded-full text-center">LIHAT HASIL</li>
+                        <li id="logout-btn" class="bg-white cursor-pointer font-semibold active:scale-90 transition-all duration-300 ease p-3 rounded-full text-center">LOG OUT</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="vote-options" class="flex flex-row py-7 px-3 justify-evenly w-full">
+                <div>
+                    <div id="btn-ketum" class="bg-slate-900 shadow-xl w-xl h-full border-5 rounded-[25px] border-slate-900 p-7 flex justify-center items-center flex-col hover:border-indigo-200 transition-all duration-300 ease">
+                        <button id="ketum-btn" onclick="openVoting('ketum')"  class="z-100 p-5 bg-white active:scale-90 rounded-full max-w-xs w-full text-2xl font-semibold leading-none transition-all duration-300 ease">PILIH CALON <br> <span class="text-3xl font-black">KETUA UMUM</span></button>
+                        <img src="assets/maplus.png" alt="logo-maplus" class="-mt-10">
+                    </div>
+                </div>
+                <div class="">
+                    <div class="flex flex-row mb-10">
+                        <div id="btn-dg" class="mx-5 p-5 bg-slate-900 shadow-xl w-72 h-80 border-5 rounded-[25px] border-slate-900 flex flex-col-reverse items-center hover:border-orange-400 transition-all duration-300 ease">
+                            <button id="dg-btn" onclick="openVoting('dg')" class="p-5 bg-white active:scale-90 rounded-xl max-w-xs w-full text-lg font-medium leading-none transition-all duration-300 ease">PILIH CALON<br> <span class="text-xl font-extrabold">KETUA D-GRAPH</span></button>
+                            <img src="assets/dg.png" alt="logo-d-graph" class="mb-2 w-50">
+                        </div>
+                        <div id="btn-mm" class="mx-5 p-5 bg-slate-900 shadow-xl w-72 h-80 border-5 rounded-[25px] border-slate-900 flex flex-col-reverse items-center hover:border-orange-400 transition-all duration-300 ease">
+                            <button id="mm-btn" onclick="openVoting('mm')" class="p-5 bg-white active:scale-90 rounded-xl max-w-xs w-full text-lg font-medium leading-none transition-all duration-300 ease">PILIH CALON <br> <span class="text-xl font-extrabold">KETUA MANJATV</span></button>
+                            <img src="assets/mm.png" alt="logo-manjatv" class="mb-5 w-50">
+                        </div>
+                    </div>
+                    <div class="flex flex-row">
+                        <div id="btn-infor" class="mx-5 p-5 bg-slate-900 shadow-xl w-72 h-80 border-5 rounded-[25px] border-slate-900 flex flex-col-reverse items-center hover:border-orange-400 transition-all duration-300 ease">
+                            <button id="infor-btn" onclick="openVoting('infor')" class="p-5 bg-white active:scale-90 rounded-xl max-w-xs w-full text-lg font-medium leading-none transition-all duration-300 ease">PILIH CALON<br> <span class="text-lg font-extrabold">KETUA INFORMATIKA</span></button>
+                            <img src="assets/infor.png" alt="logo-informatika" class="mb-5 w-40">
+                        </div>
+                        <div id="btn-robot" class="mx-5 p-5 bg-slate-900 shadow-xl w-72 h-80 border-5 rounded-[25px] border-slate-900 flex flex-col-reverse items-center hover:border-orange-400 transition-all duration-300 ease">
+                            <button id="robot-btn" onclick="openVoting('robot')" class="p-5 bg-white active:scale-90 rounded-xl max-w-xs w-full text-lg font-medium leading-none transition-all duration-300 ease">PILIH CALON <br> <span class="text-xl font-extrabold">KETUA ROBOTIK</span></button>
+                            <img src="assets/robot.png" alt="logo-robotik" class="mb-4 w-40">
+                        </div>  
+                    </div>
+                </div>              
+            </div>
+        </div>
+    </div>
+    <div id="vote-page" class="flex items-center page min-h-screen pb-[15vh]">
+        <div class="flex flex-col items-center bg-slate-900 h-auto p-10 border-orange-400 border-b-6 mb-10 shadow-2xl/50">
+            <h1 id="voting-title" class="text-6xl m-15 font-semibold text-white">Kategori</h1>
+
+            <div id="candidates-list">
+
+            </div>
+
+        </div>
+        <div class="flex flex-col items-center">
+            <p class="text-sm">Yakin dengan pilihan?</p>
+            <button id="kirim" class="bg-orange-400 p-5 rounded-full max-w-[15rem] w-full translate-y-12 text-white text-xl font-bold active:scale-90 transition-all duration-300 ease -m-10 cursor-pointer">
+                KIRIM PILIHAN!
+            </button>
+        </div>
+    </div>
+    <div id="confirm-modal" class="z-1000 hidden fixed inset-0 items-center justify-center backdrop-blur-md">
+        <div class="flex justify-center items-center flex-col bg-white border-5 border-orange-400 rounded-[4.2rem] px-5 pb-13 w-3xl">
+            <button id="close" type="button">
+                <i class="fa solid fa-xmark text-3xl -translate-y-4  translate-x-92 bg-red-600 px-4 py-3 rounded-full text-white cursor-pointer"></i>
+            </button>
+            <div class="flex justify-center items-center flex-col">
+                <h2 class="font-bold text-[3rem] -mt-10">YAKIN DENGAN PILIHAN?</h2>
+                <label class="text-black text-[1.5rem] -mt-2 mb-2">
+                    <input type="checkbox" id="confirm" class="size-[1.5rem] mr-2 rounded accent-slate-900" onchange="toggleSubmitBtn()">Centang
+                    <span class="text-red-600">di sini</span>
+                </label>
+                <p class="text-red-600 text-[0.8rem]">*Klik silang jika ingin merubah pilihan</p>
+                <button disabled onclick="processVote()" id="yakin" class="bg-orange-400 py-5 px-10 -m-10 rounded-full translate-y-12 text-white text-xl font-bold cursor-not-allowed active:scale-90 transition-all duration-300 ease">
+                KIRIM PILIHAN SEKARANG!
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="admin-page" class="page p-10">
+        <header class="flex items-center justify-between w-full px-10">
+            <div class="flex flex-row items-center justify-center">
+                <button type="back" id="back" onclick="goBack()" class="text-2xl px-7 py-3 mr-5 rounded-full text-orange-400 cursor-pointer active:scale-90 transition-all duration-300 ease">
+                <i class="fa-solid fa-angle-left"></i>
+                </button>
+                <h1 id="adminName" class="font-semibold text-3xl">Admin Name</h1>
+            </div>
+            <div id="reset-btn" class="flex right-0">
+                <button class="w-full text-xl bg-orange-100 text-orange-400 rounded-full font-medium active:scale-90 transition-all duration-300 ease py-3 px-6">
+                    RESET VOTING
+                </button>
+            </div>
+        </header>
+        <main>
+            <div id="chart" class="space-y-6 py-10 flex items-center justify-center flex-col">
+
+            </div>
+        </main>
+    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDvUXEWp3_3fzmTNYgRseuFwrluUEZ0kbw",
+            authDomain: "pemilihan-ketua-club-2026.firebaseapp.com",
+            projectId: "pemilihan-ketua-club-2026",
+            storageBucket: "pemilihan-ketua-club-2026.firebasestorage.app",
+            messagingSenderId: "127779551420",
+            appId: "1:127779551420:web:bda1deb84a23077116f8b9"
+        };
+
+        window.app = initializeApp(firebaseConfig);
+        window.db = getFirestore(app);
+        </script>
+
+
+    <script src="script.js"></script>
+    
+    <script src='https://cdn.statically.io/gh/atAnupam/main/refs/heads/main/confetti.js'></script>
+        <div id='confetti' style='display:block;z-index:999999;pointer-events:none;position:fixed;top:0;left:0;right:0;'></div>
+
+</body>
+</html>
